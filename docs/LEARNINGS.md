@@ -7,6 +7,14 @@ One entry = one **actionable rule**, not a journal note. Each entry has a rule-s
 
 ---
 
+## Probe `wp_check_filetype_and_ext()` as the real user — `text/html` is only allowed with `unfiltered_html`
+
+**Why**: During the WordPress 7.2 / PHP 8.6 compatibility pass (2026-12-15), a `wp eval-file` probe showed every legitimate `.html`/`.htm` upload rejected (`ext:false, type:false`) on both PHP 8.1 and 8.6, which looked like a core regression breaking HTML import. It was not: the probe ran with **no user**, and core's final step drops any type missing from `get_allowed_mime_types()`, where `text/html` only appears for users with `unfiltered_html`. Re-run with `--user=admin`, HTML/HTM/ZIP pass and a PHP file renamed `.zip` is still refused. Nearly cost a bogus "fix".
+
+**When to apply**: whenever you check upload/MIME behaviour from wp-cli (a new WP or PHP version, a libmagic change), pass `--user=admin` — the import screen requires `manage_options`, so that is the only context that matters. A rejection seen without a user is not evidence of a regression.
+
+---
+
 ## Verify how a third-party embed actually signals before building a listener — HubSpot Forms V4 uses a DOM event, not postMessage
 
 **Why**: We added a "HubSpot form submitted" goal (v0.20.0) listening for HubSpot's legacy `hsFormCallback` window `postMessage` — the hook every GA/GTM guide cites. It silently never fired: the user's embed is **HubSpot Forms V4**, which broadcasts **no** window message (it uses a private MessageChannel internally) and instead dispatches a DOM CustomEvent on `window`. Cost a follow-up release (v0.20.1).
