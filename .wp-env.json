@@ -1,5 +1,5 @@
 {
-  "core": "WordPress/WordPress#6.9.4",
+  "core": "WordPress/WordPress#7.2",
   "phpVersion": "8.1",
   "plugins": [
     "."

@@ -37,7 +37,6 @@ final class TrackerScriptConfigTest extends WP_UnitTestCase {
 		$ref    = new \ReflectionClass( $router );
 		foreach ( [ 'current_experiment' => get_post( $this->experiment_id ), 'current_is_tracked' => $tracked ] as $prop => $value ) {
 			$p = $ref->getProperty( $prop );
-			$p->setAccessible( true );
 			$p->setValue( $router, $value );
 		}
 	}
@@ -80,7 +79,6 @@ final class TrackerScriptConfigTest extends WP_UnitTestCase {
 		$router = Router::instance();
 		$ref    = new \ReflectionClass( $router );
 		$p      = $ref->getProperty( 'current_experiment' );
-		$p->setAccessible( true );
 		$p->setValue( $router, null );
 
 		$this->assertSame( '', Tracker::instance()->blank_canvas_script_tags() );

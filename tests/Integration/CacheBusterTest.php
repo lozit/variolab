@@ -37,7 +37,6 @@ final class CacheBusterTest extends WP_UnitTestCase {
 	private function set_current_experiment( ?int $exp_id ): void {
 		$router = Router::instance();
 		$p      = ( new \ReflectionClass( $router ) )->getProperty( 'current_experiment' );
-		$p->setAccessible( true );
 		$p->setValue( $router, $exp_id ? get_post( $exp_id ) : null );
 	}
 
