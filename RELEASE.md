@@ -14,8 +14,10 @@
 # 2. Ensure docs/security/latest.md mentions vX.Y.Z (run /security-audit, or add a
 #    "no security delta vs v<previous>" note).
 # 3. Quality suite green locally (see checklist).
-# 4. Commit, then tag + push (ONLY on user "go"):
-git tag vX.Y.Z && git push origin main && git push origin vX.Y.Z
+# 4. Commit on a branch, open a PR (main is protected — direct pushes are refused),
+#    then, ONLY on user "go", tag the release commit and push the tag:
+git push origin HEAD:refs/heads/release/vX.Y.Z && gh pr create --base main --head release/vX.Y.Z
+git tag vX.Y.Z && git push origin vX.Y.Z   # separate command: never chain it after a push that may fail
 ```
 
 ## Environments
@@ -49,6 +51,7 @@ A single `vX.Y.Z` tag push fires **both** workflows.
 
 ## Known fragilities
 
+- `main` is a protected branch: `git push origin main` is refused ("protected branch hook declined"). On 2026-12-15 (v0.20.2) the tag push was chained after it behind a `| tail`, which hid the failure, so the tag shipped while `main` lagged until PR #14. Push the tag only as its own command, after the PR exists.
 - The two release-gate sanity checks (header-version match, security-note presence) fail the workflow late — verify both locally before tagging.
 - `.wp-env.json` (`core`), `composer.json` (`wp-phpunit/wp-phpunit`) and `readme.txt` (`Tested up to:`) must move **together** — all three on WordPress 7.2 since 2026-12-15. Before bumping `Tested up to:`, run the suite on the new core **and** on the newest PHP via a throwaway `.wp-env.override.json` (`{"phpVersion":"8.6"}`), then delete it.
 - `@wordpress/env` is pinned to **11.7.0** (package.json + CI): 11.8.0 regressed (`wp-env start` exits 0 without Docker up). Use `npm install` then `npx wp-env`, or `npx -y @wordpress/env@11.7.0`.
