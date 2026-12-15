@@ -7,7 +7,7 @@
 
 ## In progress
 
-- [~] **v0.20.2 — WordPress 7.2 compatibility (2026-12-15).** Prompted by the wp.org 7.2 release mail. wp-env core + wp-phpunit bumped to 7.2; suite green on PHP 8.1 and 8.6 (PHPCS, 114 unit, 51 integration); Plugin Check clean vs the CI ignore list; admin smoke test on PHP 8.6 with an empty debug.log; menu dashicon auto-converted to inline SVG by core. No plugin code change. Shipped as a patch release (user choice over a readme-only SVN edit). Committed — awaiting tag/push "go".
+- [x] **v0.20.2 — WordPress 7.2 compatibility (2026-12-15).** Prompted by the wp.org 7.2 release mail. wp-env core + wp-phpunit bumped to 7.2; suite green on PHP 8.1 and 8.6 (PHPCS, 114 unit, 51 integration); Plugin Check clean vs the CI ignore list; admin smoke test on PHP 8.6 with an empty debug.log; menu dashicon auto-converted to inline SVG by core. No plugin code change. Shipped as a patch release (user choice over a readme-only SVN edit). Released (tag v0.20.2, GitHub Release + wp.org SVN trunk/tags/0.20.2 verified). Direct push to `main` refused by branch protection — merged via PR #14.
 
 ## Up next
 
