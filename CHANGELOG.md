@@ -13,4 +13,4 @@ This file exists for the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
-- _Nothing unreleased._ Latest shipped: **0.19.0** (cache-diagnostics rework) which also bundles **0.18.0** (uninstall data safeguard). Full notes in [`readme.txt`](./readme.txt) `== Changelog ==`; engineering context in [`PLAN.md`](./PLAN.md); the uninstall decision in ADR [0004](./docs/decisions/0004-preserve-data-on-uninstall.md).
+- _Nothing unreleased._ Latest shipped: **0.20.2** (WordPress 7.2 compatibility). Full notes in [`readme.txt`](./readme.txt) `== Changelog ==`; engineering context in [`PLAN.md`](./PLAN.md); the uninstall decision in ADR [0004](./docs/decisions/0004-preserve-data-on-uninstall.md).

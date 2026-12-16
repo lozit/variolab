@@ -412,14 +412,14 @@ npx wp-env start
 composer run test
 
 # Run integration tests (boots a real WP via wp-env tests-cli)
-npx wp-env run tests-cli --env-cwd=wp-content/plugins/AB-testing-wordpress \
+npx wp-env run tests-cli --env-cwd=wp-content/plugins/<repo-dir-name> \
   ./vendor/bin/phpunit -c phpunit-integration.xml.dist
 
 # Lint (WordPress Coding Standards)
 composer run lint
 
 # Activate the plugin
-npx wp-env run cli wp plugin activate AB-testing-wordpress
+npx wp-env run cli wp plugin activate <repo-dir-name>
 ```
 
 ### Common gotchas
