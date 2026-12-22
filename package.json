@@ -11,6 +11,6 @@
     "env:tests-cli": "wp-env run tests-cli wp"
   },
   "devDependencies": {
-    "@wordpress/env": "11.7.0"
+    "@wordpress/env": "12.4.1"
   }
 }
